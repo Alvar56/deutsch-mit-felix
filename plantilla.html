@@ -170,8 +170,8 @@ footer a { color: var(--suave); }
         </div>
       </div>
       <div class="vitrina" aria-hidden="true">
-        <div class="movil"><img src="img/capturas/movil-01-portada.webp" alt="" width="540" height="1200"></div>
-        <div class="movil segundo"><img src="img/capturas/movil-03-ejercicio.webp" alt="" width="540" height="1200"></div>
+        <div class="movil"><img data-cap="portada" alt="" width="540" height="1200"></div>
+        <div class="movil segundo"><img data-cap="ejercicio" alt="" width="540" height="1200"></div>
       </div>
     </div>
   </div>
@@ -194,14 +194,14 @@ footer a { color: var(--suave); }
     <div class="envoltura">
       <h2 data-t="s_title"></h2>
       <div class="galeria">
-        <img src="img/capturas/movil-02-lecciones.webp" alt="" width="540" height="1200" loading="lazy">
-        <img src="img/capturas/movil-03-ejercicio.webp" alt="" width="540" height="1200" loading="lazy">
-        <img src="img/capturas/movil-04-kommunikation.webp" alt="" width="540" height="1200" loading="lazy">
-        <img src="img/capturas/movil-05-palabras.webp" alt="" width="540" height="1200" loading="lazy">
-        <img src="img/capturas/movil-07-tablas.webp" alt="" width="540" height="1200" loading="lazy">
-        <img src="img/capturas/movil-08-felix.webp" alt="" width="540" height="1200" loading="lazy">
+        <img data-cap="teoria" alt="" width="540" height="1200" loading="lazy">
+        <img data-cap="tabla" alt="" width="540" height="1200" loading="lazy">
+        <img data-cap="dialogo" alt="" width="540" height="1200" loading="lazy">
+        <img data-cap="cuento" alt="" width="540" height="1200" loading="lazy">
+        <img data-cap="juego" alt="" width="540" height="1200" loading="lazy">
+        <img data-cap="felix" alt="" width="540" height="1200" loading="lazy">
       </div>
-      <img class="escritorio" src="img/capturas/escritorio.webp" alt="" width="1280" height="720" loading="lazy">
+      <img class="escritorio" data-cap="escritorio" alt="" width="1280" height="720" loading="lazy">
     </div>
   </section>
 
@@ -258,6 +258,8 @@ function poner(lang, guardar) {
   const t = T[lang];
   document.documentElement.lang = HTML_LANG[lang];
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  // Cada idioma enseña la app en ese idioma.
+  document.querySelectorAll('img[data-cap]').forEach(function (i) { i.src = 'img/capturas/' + lang + '/' + i.dataset.cap + '.webp'; });
   document.title = 'Deutsch mit Felix · ' + t.q;
   document.querySelectorAll('[data-t]').forEach((el) => { if (t[el.dataset.t] != null) el.textContent = t[el.dataset.t]; });
   document.querySelector('meta[name=description]').setAttribute('content', t.sub);
