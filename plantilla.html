@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deutsch mit Felix · A1 und A2</title>
-<meta name="description" content="Aprende alemán A1–A2 con Felix: gramática, vocabulario y frases para el día a día. Sin internet, sin anuncios y sin cuenta.">
+<meta name="description" content="Aprende alemán A1–A2 con Felix: gramática, vocabulario y frases para el día a día. Gratis para empezar, sin cuenta.">
 <meta name="theme-color" content="#16304f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icono-512.png">
 <meta property="og:title" content="Deutsch mit Felix · A1 und A2">
-<meta property="og:description" content="Learning German? A1–A2 grammar, vocabulary and everyday phrases with Felix the fox. No internet, no ads, no account.">
+<meta property="og:description" content="Learning German? A1–A2 grammar, vocabulary and everyday phrases with Felix the fox. Free to start, no account.">
 <meta property="og:image" content="https://alvar56.github.io/deutsch-mit-felix/img/compartir.jpg">
 <meta property="og:type" content="website">
 <style>
@@ -54,7 +54,7 @@ a { color: inherit; }
 h1 { margin: 12px 0 10px; font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.05; color: var(--amarillo); font-weight: 800; letter-spacing: -.01em; }
 .sub { margin: 0 auto 22px; max-width: 34em; color: #dbe7f5; font-size: 1.08rem; }
 .acciones { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.precio { color: #b9cce3; font-size: .9rem; margin: 2px 0 0; }
+.precio { color: #b9cce3; font-size: .9rem; margin: 2px 0 0; max-width: 34em; }
 
 .play { display: inline-flex; align-items: center; gap: 12px; background: #000; color: #fff; text-decoration: none; padding: 10px 22px 10px 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); transition: transform .15s ease; }
 .play:hover { transform: translateY(-2px); }
@@ -63,8 +63,6 @@ h1 { margin: 12px 0 10px; font-size: clamp(2.3rem, 7vw, 4rem); line-height: 1.05
 .play small { font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
 .play b { font-size: 1.45rem; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
 
-.web-boton { display: inline-block; color: #fff; text-decoration: none; border: 2px solid rgba(255, 255, 255, .7); border-radius: 14px; padding: 14px 20px; font-weight: 700; transition: background .15s ease; }
-.web-boton:hover { background: rgba(255, 255, 255, .12); }
 .qr { display: none; }
 .vitrina { position: relative; display: flex; justify-content: center; gap: 18px; padding-top: 6px; }
 .movil { width: 230px; border-radius: 30px; border: 8px solid #0b1626; background: #0b1626; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); overflow: hidden; margin-bottom: -60px; }
@@ -168,8 +166,7 @@ footer a { color: var(--suave); }
             <img src="img/qr.svg" alt="QR Google Play">
             <span><b data-t="qr_title"></b><small data-t="qr_text"></small></span>
           </div>
-          <a class="web-boton" href="jugar/" data-t="web_btn"></a>
-          <p class="precio"><span data-t="price"></span><br><span data-t="web_nota"></span></p>
+          <p class="precio"><span data-t="price"></span><br><span data-t="premium"></span></p>
         </div>
       </div>
       <div class="vitrina" aria-hidden="true">
@@ -226,7 +223,6 @@ footer a { color: var(--suave); }
           {{PLAY_LOGO}}
           <span><small data-t="play_small"></small><b>Google Play</b></span>
         </a>
-        <a class="web-boton" href="jugar/" data-t="web_btn"></a>
       </div>
     </div>
   </div>
