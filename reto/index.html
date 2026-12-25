@@ -77,13 +77,16 @@ const lengua = (() => {
   return 'en';
 })();
 
-const datos = location.hash.slice(1);
+// Los mensajes dejan fuera del enlace el punto del final (el de un reto sin nombre) y a veces se
+// queda pegado el signo de detrás: aquí se pone como salió de la app.
+let datos = location.hash.slice(1).replace(/[^\w-]+$/, '');
+if (datos.split('.').length === 3) datos += '.';
 const x = /^1[vgkat][df]\.((?:[\w-]{5}){4,15})\.((?:[\w-]{2}){4,90})\.([\w-]{0,120})$/.exec(datos);
 if (!x) location.replace('../');
 else {
   const decimas = x[2].match(/../g).reduce((n, [a, b]) => n + ((ABC.indexOf(a) * 64 + ABC.indexOf(b)) >> 1), 0);
   let nombre = '';
-  try { nombre = new TextDecoder().decode(Uint8Array.from(atob(x[3].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))).replace(/\p{C}/gu, '').trim().slice(0, 20); } catch { /* sin nombre */ }
+  try { nombre = new TextDecoder().decode(Uint8Array.from(atob(x[3].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))).replace(/\p{C}|\uFFFD/gu, '').trim().slice(0, 20); } catch { /* sin nombre */ }
   const [reta, amigo, cifras, aceptar, noAbre, soloAndroid, ficha] = TEXTOS[lengua];
   const android = /Android/i.test(navigator.userAgent);
   const pon = (sel, texto) => { document.querySelector(sel).textContent = texto; };
